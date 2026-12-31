@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+/* Fuente de banderas (Twemoji) para que Windows muestre los emojis 🇵🇪, 🇦🇷… */
+@font-face {
+  font-family: "Twemoji Country Flags";
+  unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+  src: url("https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.8/dist/TwemojiCountryFlags.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Celular en horizontal: ancho suficiente para dos columnas, pero muy poca altura. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px) and (min-width: 40rem) and (max-width: 63.99rem));
+
+/* Sin "inline": cada propuesta de diseño puede sustituir sus tipografías. */
+@theme {
+  --font-display: var(--font-ysabeau), "Optima", "Candara", sans-serif;
+  --font-sans: var(--font-figtree), "Segoe UI", system-ui, sans-serif;
+}
+
+@theme {
+  --color-ink: #0b2536;
+  --color-petrol: #0a3b62;
+  --color-petrol-deep: #07263f;
+  --color-lagoon: #2bb3e6;
+  --color-lagoon-dark: #02619f;
+  --color-mist: #eef4f8;
+  --color-line: #d3e0e8;
+  --color-muted: #466070;
+  --color-error: #b3261e;
+  /* Solo los usa la propuesta 3, que define su valor. */
+  --color-sun: #ffd54a;
+  --color-sky: #d5f0fb;
+
+  --radius-btn: 999px;
+  --shadow-lift: 0 24px 48px -24px rgb(7 38 63 / 0.35);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 0.9s var(--ease-soft) both;
+  --animate-settle: settle 1.6s var(--ease-soft) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+  }
+  @keyframes settle {
+    from { transform: scale(1.05); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.4rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  html:has(dialog[open]) { overflow: hidden; }
+
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  /* Ysabeau usa cifras elzevirianas por defecto; aquí se prefieren alineadas. */
+  html { font-variant-numeric: lining-nums; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-lagoon); color: var(--color-petrol-deep); }
+  :focus-visible { outline: 3px solid var(--color-lagoon); outline-offset: 3px; }
+  button:not(:disabled), summary { cursor: pointer; }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+@utility section-space {
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  @variant short { padding-block: 3.5rem; }
+}
+
+@utility title-xl {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+@utility title-lg {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 1.5rem + 2.9vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+@utility title-md {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Aparición al hacer scroll: CSS puro, sin JavaScript. Si el navegador no lo admite, el contenido se ve igual. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(60%, 260px);
+    }
+  }
+}
+/* Funde la foto de portada con el fondo por la izquierda y por arriba. */
+@media (width >= 64rem), (orientation: landscape) and (max-height: 500px) and (min-width: 40rem) {
+  .hero-photo {
+    mask-image: linear-gradient(to right, transparent, #000 20%), linear-gradient(to bottom, transparent, #000 5%);
+    mask-composite: intersect;
+  }
+}
+
+/*
+ * El plan gratuito de Netlify añade su distintivo (64 px) abajo a la derecha.
+ * Si está presente, los accesos de contacto suben para no quedar debajo.
+ */
+html:has(#nl-badge-frame) {
+  @media (width < 40rem) {
+    .contact-bar { padding-bottom: 4.25rem; }
+    footer { padding-bottom: 10.5rem; }
+  }
+  @media (width >= 40rem) {
+    .contact-dock { bottom: 4.25rem; }
+    footer { padding-bottom: 5rem; }
+  }
+}
+
+/* Modales nativos con entrada y salida suaves. */
+.modal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.35s, transform 0.45s var(--ease-soft), overlay 0.45s allow-discrete, display 0.45s allow-discrete;
+}
+.modal[open] {
+  opacity: 1;
+  transform: none;
+  @starting-style { opacity: 0; transform: translateY(32px); }
+}
+.modal::backdrop {
+  background: rgb(7 38 63 / 0);
+  transition: background 0.35s, overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+}
+.modal[open]::backdrop {
+  background: rgb(7 38 63 / 0.6);
+  @starting-style { background: rgb(7 38 63 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
