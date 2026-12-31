@@ -1,4 +1,4 @@
-import "server-only";
+﻿import "server-only";
 import { site } from "@/config/site";
 
 export type SubmitResult = { status: "sent" | "not_configured" | "rate_limited" | "invalid" | "error" };
@@ -44,7 +44,7 @@ export async function sendPatientConfirmation(params: {
     `Hola ${params.patientName},`,
     "",
     `Recibimos tu solicitud de cita en ${site.name}.`,
-    "Aún no es una cita confirmada: la clínica se pondrá en contacto contigo para acordar la hora exacta.",
+    "Aún no es una cita confirmada: el consultorio se pondrá en contacto contigo para acordar la hora exacta.",
     "",
     "Resumen:",
     `  ${params.summary}`,

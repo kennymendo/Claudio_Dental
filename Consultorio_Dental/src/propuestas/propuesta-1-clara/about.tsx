@@ -1,4 +1,4 @@
-import { DemoNote, Pending } from "@/components/ui/notes";
+﻿import { DemoNote, Pending } from "@/components/ui/notes";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { isLive, site } from "@/config/site";
 import { differentiators, technology } from "@/content/clinic";
@@ -10,7 +10,7 @@ export function About() {
       <div className="shell">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
           <div className="flex flex-col justify-between gap-10">
-            <SectionHeading id="about-title" title="Una clínica donde entiendes lo que pasa en tu boca">
+            <SectionHeading id="about-title" title="Un consultorio donde entiendes lo que pasa en tu boca">
               Reunimos distintas especialidades para que tu tratamiento siga un solo plan, con un equipo que se coordina por ti.
             </SectionHeading>
             <dl className="reveal grid gap-6">
@@ -21,14 +21,14 @@ export function About() {
               <div>
                 <dt className="title-md">Experiencia profesional</dt>
                 <dd className="mt-1.5 text-muted">
-                  {site.yearsOfExperience ? `${site.yearsOfExperience} años atendiendo pacientes.` : <Pending>Trayectoria de la clínica por confirmar</Pending>}
+                  {site.yearsOfExperience ? `${site.yearsOfExperience} años atendiendo pacientes.` : <Pending>Trayectoria del consultorio por confirmar</Pending>}
                 </dd>
               </div>
             </dl>
           </div>
           <div className="reveal">
             <FacilitiesGallery />
-            {!isLive && <DemoNote className="mt-4">Imágenes referenciales, hasta contar con fotografías de la clínica.</DemoNote>}
+            {!isLive && <DemoNote className="mt-4">Imágenes referenciales, hasta contar con fotografías del consultorio.</DemoNote>}
           </div>
         </div>
 
@@ -51,7 +51,7 @@ export function About() {
               </li>
             ))}
           </ul>
-          {!isLive && <DemoNote className="mt-8">Equipamiento propuesto, por confirmar con la clínica.</DemoNote>}
+          {!isLive && <DemoNote className="mt-8">Equipamiento propuesto, por confirmar con el consultorio.</DemoNote>}
         </div>
       </div>
     </section>

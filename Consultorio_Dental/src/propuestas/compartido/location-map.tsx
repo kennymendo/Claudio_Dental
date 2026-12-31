@@ -1,14 +1,14 @@
-import { MapPin } from "lucide-react";
+﻿import { MapPin } from "lucide-react";
 import { fullAddress } from "@/config/site";
 
-/** Mapa de Google embebido directamente con la dirección de la clínica. */
+/** Mapa de Google embebido directamente con la dirección del consultorio. */
 export function LocationMap() {
   if (!fullAddress) {
     return (
       <div className="grid min-h-72 flex-1 place-content-center justify-items-center gap-3 rounded-3xl bg-mist p-8 text-center">
         <MapPin aria-hidden strokeWidth={1.4} className="size-10 text-lagoon-dark" />
         <p className="title-md">Mapa de ubicación</p>
-        <p className="max-w-xs text-muted">Se mostrará aquí cuando se confirme la dirección de la clínica.</p>
+        <p className="max-w-xs text-muted">Se mostrará aquí cuando se confirme la dirección del consultorio.</p>
       </div>
     );
   }
@@ -17,7 +17,7 @@ export function LocationMap() {
   return (
     <div className="flex flex-1 flex-col gap-3">
       <iframe
-        title="Mapa de ubicación de la clínica"
+        title="Mapa de ubicación del consultorio"
         src={`https://www.google.com/maps?q=${query}&hl=es&z=16&output=embed`}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"

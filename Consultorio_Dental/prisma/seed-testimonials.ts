@@ -4,27 +4,27 @@ const prisma = new PrismaClient();
 
 const seed = [
   {
-    name: "Paciente de la clínica",
+    name: "Paciente del consultorio",
     treatment: "Primera consulta",
     rating: 5,
     quote:
       "Aquí un paciente podrá contar cómo fue su primera visita y si entendió su plan de tratamiento.",
   },
   {
-    name: "Paciente de la clínica",
+    name: "Paciente del consultorio",
     treatment: "Ortodoncia",
     rating: 5,
     quote:
       "Este espacio es para la experiencia de alguien que terminó su ortodoncia: el proceso, los controles y el resultado.",
   },
   {
-    name: "Paciente de la clínica",
+    name: "Paciente del consultorio",
     treatment: "Odontopediatría",
     rating: 5,
     quote: "Una madre o un padre podrá explicar cómo se sintió su hijo durante la consulta.",
   },
   {
-    name: "Paciente de la clínica",
+    name: "Paciente del consultorio",
     treatment: "Implantes dentales",
     rating: 5,
     quote:

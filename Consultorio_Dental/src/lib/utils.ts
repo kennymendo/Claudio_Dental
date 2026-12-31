@@ -1,8 +1,8 @@
-import { site } from "@/config/site";
+﻿import { site } from "@/config/site";
 
 export const cn = (...classes: (string | false | null | undefined)[]) => classes.filter(Boolean).join(" ");
 
-/** Enlace de WhatsApp con mensaje, o `null` si la clínica aún no tiene número configurado. */
+/** Enlace de WhatsApp con mensaje, o `null` si el consultorio aún no tiene número configurado. */
 export const whatsappUrl = (message: string) =>
   site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}` : null;
 

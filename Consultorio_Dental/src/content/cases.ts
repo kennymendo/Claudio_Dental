@@ -1,6 +1,6 @@
-/**
+﻿/**
  * Casos clínicos reales. Requisitos para añadir uno:
- *  - Fotografías de la propia clínica, con el mismo encuadre antes y después.
+ *  - Fotografías de la propia consultorio, con el mismo encuadre antes y después.
  *  - Autorización escrita del paciente (`consent: true`; sin ella no compila).
  *
  * Mientras la lista esté vacía, la sección muestra ilustraciones

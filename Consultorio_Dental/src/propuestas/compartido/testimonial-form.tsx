@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Star, X } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -140,7 +140,7 @@ export function TestimonialForm({ onClose }: { onClose: () => void }) {
               onChange={(e) => update("consent", e.target.checked)}
               className="mt-0.5 size-4"
             />
-            <span>Autorizo la publicación de este testimonio en la web de la clínica.</span>
+            <span>Autorizo la publicación de este testimonio en la web del consultorio.</span>
           </label>
 
           <input type="text" name="website" value={values.website} onChange={(e) => update("website", e.target.value)} tabIndex={-1} aria-hidden className="hidden" autoComplete="off" />

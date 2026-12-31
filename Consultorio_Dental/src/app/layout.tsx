@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+﻿import type { Metadata, Viewport } from "next";
 import { Figtree, Ysabeau } from "next/font/google";
 import { MotionProvider } from "@/components/motion-provider";
 import { isLive, site, siteUrl } from "@/config/site";
@@ -11,7 +11,7 @@ const place = site.address ? ` en ${site.address.city}` : "";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${site.name} | Clínica odontológica${place}`, template: `%s | ${site.name}${place}` },
+  title: { default: `${site.name} | Consultorio odontológico${place}`, template: `%s | ${site.name}${place}` },
   description: site.description,
   openGraph: { type: "website", locale: "es_PE", siteName: site.name },
   twitter: { card: "summary_large_image" },

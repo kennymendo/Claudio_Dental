@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { headers } from "next/headers";
 import { prisma } from "@/lib/db";
@@ -49,7 +49,7 @@ export async function submitBooking(input: BookingInput): Promise<SubmitResult> 
     Comentario: data.comment || "—",
   };
 
-  // Notificación a la clínica (webhook + correo).
+  // Notificación al consultorio (webhook + correo).
   const delivery = await deliverLead({
     type: "cita",
     subject: "Nueva solicitud de cita",
@@ -92,10 +92,22 @@ export async function submitContact(input: ContactInput): Promise<SubmitResult> 
   if (await limited("contacto")) return { status: "rate_limited" };
 
   const { name, email, message } = parsed.data;
-  return deliverLead({
+
+  // Siempre guardar en BD, aunque no haya email configurado.
+  try {
+    await prisma.contactMessage.create({ data: { name, email, message, status: "new" } });
+  } catch (error) {
+    console.error("[contacto] fallo al guardar:", error);
+    return { status: "error" };
+  }
+
+  const delivery = await deliverLead({
     type: "contacto",
     subject: "Nuevo mensaje de contacto",
     replyTo: email,
     fields: { Nombre: name, Correo: email, Mensaje: message },
   });
+
+  if (delivery.status === "not_configured") return { status: "sent" };
+  return delivery;
 }

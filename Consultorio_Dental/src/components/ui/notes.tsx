@@ -1,4 +1,4 @@
-import { Info } from "lucide-react";
+﻿import { Info } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +12,7 @@ export function DemoNote({ children, light, className }: { children: ReactNode; 
   );
 }
 
-/** Marca un dato que la clínica aún no ha facilitado. */
+/** Marca un dato que el consultorio aún no ha facilitado. */
 export function Pending({ children = "Por confirmar", light }: { children?: ReactNode; light?: boolean }) {
   return (
     <span className={cn("border-b border-dashed", light ? "border-white/40 text-white/75" : "border-muted/50 text-muted")}>

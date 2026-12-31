@@ -1,9 +1,9 @@
-import { SectionHeading } from "@/components/ui/section-heading";
+﻿import { SectionHeading } from "@/components/ui/section-heading";
 import { BookingForm } from "@/propuestas/compartido/booking-form";
 
 const nextSteps = [
   { title: "Envías tu solicitud", text: "Nos dices qué necesitas y cuándo te conviene." },
-  { title: "Confirmamos contigo", text: "La clínica revisa la agenda y te contacta para acordar la hora." },
+  { title: "Confirmamos contigo", text: "El consultorio revisa la agenda y te contacta para acordar la hora." },
   { title: "Te esperamos", text: "Trae tus estudios previos y la lista de medicamentos que tomas." },
 ];
 

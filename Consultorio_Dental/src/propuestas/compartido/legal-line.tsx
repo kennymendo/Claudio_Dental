@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { DemoNote } from "@/components/ui/notes";
 import { isLive, site } from "@/config/site";
 
@@ -14,7 +14,7 @@ export function LegalLine() {
       </div>
       {!isLive && (
         <DemoNote light className="mt-5">
-          Sitio en preparación. Las fotografías son referenciales: no muestran al equipo, a los pacientes ni las instalaciones de la clínica.
+          Sitio en preparación. Las fotografías son referenciales: no muestran al equipo, a los pacientes ni las instalaciones del consultorio.
         </DemoNote>
       )}
     </div>

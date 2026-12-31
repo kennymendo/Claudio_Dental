@@ -24,6 +24,8 @@ model Booking {
   // Estados válidos: pending | confirmed | cancelled | completed
   status     String   @default("pending")
   adminNote  String?
+  // Hora exacta asignada por el admin (HH:MM). Si es null, se usa el slot.
+  scheduledTime String?
 
   @@index([date])
   @@index([status])
@@ -50,4 +52,18 @@ model Testimonial {
   status     String   @default("pending")
 
   @@index([status])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  name      String
+  email     String
+  message   String
+  // Estados: new | read | replied | archived
+  status    String   @default("new")
+
+  @@index([status])
+  @@index([createdAt])
 }

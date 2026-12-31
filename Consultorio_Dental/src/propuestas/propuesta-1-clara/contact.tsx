@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
+﻿import { Clock, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { BrandIcon } from "@/components/ui/brand-icons";
 import { Pending } from "@/components/ui/notes";
@@ -30,7 +30,7 @@ export function Contact() {
     <section id="contacto" aria-labelledby="contact-title" className="section-space">
       <div className="shell">
         <SectionHeading id="contact-title" title="Estamos para ayudarte">
-          ¿Tienes una duda antes de reservar? Escríbenos o acércate a la clínica.
+          ¿Tienes una duda antes de reservar? Escríbenos o acércate al consultorio.
         </SectionHeading>
         <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="flex flex-col gap-10">

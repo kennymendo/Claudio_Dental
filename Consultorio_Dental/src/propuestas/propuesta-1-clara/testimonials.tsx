@@ -1,4 +1,4 @@
-import { SectionHeading } from "@/components/ui/section-heading";
+﻿import { SectionHeading } from "@/components/ui/section-heading";
 import { prisma } from "@/lib/db";
 import type { Testimonial } from "@/content/testimonials";
 import { TestimonialsCarousel } from "./testimonials-carousel";
@@ -35,11 +35,11 @@ export async function Testimonials() {
           />
         ) : (
           <SectionHeading id="testimonials-title" title="Lo que cuentan nuestros pacientes">
-            Aún no hay testimonios publicados. ¿Fuiste atendido en nuestra clínica? Nos encantaría conocer tu experiencia.
+            Aún no hay testimonios publicados. ¿Fuiste atendido en nuestro consultorio? Nos encantaría conocer tu experiencia.
           </SectionHeading>
         )}
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3 rounded-3xl bg-mist p-6 text-center">
-          <p className="text-[0.95rem] text-muted">¿Fuiste atendido en nuestra clínica?</p>
+          <p className="text-[0.95rem] text-muted">¿Fuiste atendido en nuestro consultorio?</p>
           <ShareTestimonialButton />
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { CircleAlert } from "lucide-react";
+﻿import { CircleAlert } from "lucide-react";
 import type { SubmitResult } from "@/lib/leads";
 import { site } from "@/config/site";
 import { telUrl, whatsappUrl } from "@/lib/utils";
@@ -6,7 +6,7 @@ import { telUrl, whatsappUrl } from "@/lib/utils";
 const messages: Record<Exclude<SubmitResult["status"], "sent">, { title: string; text: string }> = {
   not_configured: {
     title: "El envío en línea aún no está activado",
-    text: "Tu solicitud no se ha enviado ni guardado. La clínica debe conectar primero la recepción de solicitudes.",
+    text: "Tu solicitud no se ha enviado ni guardado. El consultorio debe conectar primero la recepción de solicitudes.",
   },
   rate_limited: { title: "Demasiados intentos", text: "Espera unos minutos y vuelve a intentarlo." },
   invalid: { title: "Hay datos por corregir", text: "Revisa los campos y vuelve a enviar el formulario." },
@@ -27,7 +27,7 @@ export function FormError({ status, message }: { status: keyof typeof messages; 
       {(whatsapp || site.phone) && (
         <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 font-semibold text-lagoon-dark underline underline-offset-4">
           {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer">Enviar por WhatsApp</a>}
-          {site.phone && <a href={telUrl(site.phone)}>Llamar a la clínica</a>}
+          {site.phone && <a href={telUrl(site.phone)}>Llamar al consultorio</a>}
         </p>
       )}
     </div>

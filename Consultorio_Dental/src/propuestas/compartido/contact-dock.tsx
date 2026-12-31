@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { X } from "lucide-react";
 import { AnimatePresence } from "motion/react";
@@ -74,7 +74,7 @@ export function ContactDock() {
             ) : (
               <>
                 <p className="mt-2 text-[0.95rem] text-muted">
-                  El WhatsApp de la clínica está pendiente de configurar. Mientras tanto, puedes usar el formulario de citas.
+                  El WhatsApp del consultorio está pendiente de configurar. Mientras tanto, puedes usar el formulario de citas.
                 </p>
                 <ButtonLink href={booking} onClick={() => setOpen(false)} className="mt-4 w-full">
                   Ir al formulario

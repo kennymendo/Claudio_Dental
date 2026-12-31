@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ArrowLeft, ArrowRight, CircleCheck, LoaderCircle, X } from "lucide-react";
 import * as m from "motion/react-m";
@@ -43,7 +43,7 @@ const loadValidation = () => import("@/lib/validation");
 async function validate(values: Values): Promise<Errors> {
   const { validateBooking } = await loadValidation();
   const errors: Errors = validateBooking(values);
-  if (!errors.date && isClosed(values.date)) errors.date = "La clínica no atiende ese día. Elige otra fecha.";
+  if (!errors.date && isClosed(values.date)) errors.date = "El consultorio no atiende ese día. Elige otra fecha.";
   return errors;
 }
 
@@ -80,6 +80,8 @@ export function BookingForm() {
 
   const goTo = (next: 1 | 2) => {
     flushSync(() => setStep(next));
+    // Al volver al paso 1, restablecer el país por defecto (Perú).
+    if (next === 1) setCountry(DEFAULT_COUNTRY);
     card.current?.scrollIntoView({ block: "nearest" });
     if (next === 2) {
       document.getElementById("booking-name")?.focus({ preventScroll: true });
@@ -140,7 +142,7 @@ export function BookingForm() {
         <h3 className="title-lg mt-5">¡Su reserva ha sido generada!</h3>
         <p className="mt-4 text-lg text-muted">Nos pondremos en contacto con usted vía WhatsApp o Correo para confirmar los detalles. Muchas gracias.</p>
         <p className="mt-6 rounded-2xl bg-mist p-4 font-medium">{summary}</p>
-        <Button variant="outline" className="mt-7" onClick={() => { setValues(empty); setStep(1); setStatus("idle"); }}>
+        <Button variant="outline" className="mt-7" onClick={() => { setValues(empty); setStep(1); setStatus("idle"); setCountry(DEFAULT_COUNTRY); }}>
           Enviar otra solicitud
         </Button>
       </div>

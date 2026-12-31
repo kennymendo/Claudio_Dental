@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ArrowLeft, ArrowRight, Star, UserRound } from "lucide-react";
 import Image from "next/image";
@@ -23,7 +23,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
           {item.photo ? <Image src={item.photo} alt="" fill sizes="48px" className="object-cover" /> : <UserRound aria-hidden className="size-5" />}
         </span>
         <span>
-          <strong className="block font-semibold">{item.name ?? (item.demo ? "Nombre del paciente" : "Paciente de la clínica")}</strong>
+          <strong className="block font-semibold">{item.name ?? (item.demo ? "Nombre del paciente" : "Paciente del consultorio")}</strong>
           <span className="text-[0.95rem] text-muted">{item.treatment}</span>
         </span>
       </figcaption>

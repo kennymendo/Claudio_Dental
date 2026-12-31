@@ -1,5 +1,5 @@
-/**
- * Datos de la clínica. Es el único archivo que hay que editar para personalizar
+﻿/**
+ * Datos del consultorio. Es el único archivo que hay que editar para personalizar
  * la información de contacto.
  *
  * `null` significa "dato aún no facilitado": la interfaz lo muestra como
@@ -28,9 +28,9 @@ interface SiteConfig {
 
 export const site: SiteConfig = {
   name: "CR DENT",
-  tagline: "Clínica odontológica",
+  tagline: "Consultorio odontológico",
   description:
-    "Clínica odontológica integral: ortodoncia, implantes, diseño de sonrisa, odontopediatría y más. Conoce los tratamientos y solicita tu cita en línea.",
+    "Consultorio odontológico integral: ortodoncia, implantes, diseño de sonrisa, odontopediatría y más. Conoce los tratamientos y solicita tu cita en línea.",
   phone: "+51 955 188 762",
   whatsapp: "51955188762",
   email: null,

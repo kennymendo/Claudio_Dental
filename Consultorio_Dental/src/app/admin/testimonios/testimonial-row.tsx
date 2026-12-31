@@ -1,6 +1,6 @@
 "use client";
 
-import { Star } from "lucide-react";
+import { CheckCircle2, Clock4, Star, XCircle } from "lucide-react";
 import { useState, useTransition } from "react";
 import { deleteTestimonial, updateTestimonialStatus } from "../actions";
 
@@ -16,15 +16,27 @@ export interface TestimonialVM {
 }
 
 const STATUS_TONE: Record<string, string> = {
-  pending: "bg-amber-100 text-amber-800",
-  approved: "bg-emerald-100 text-emerald-800",
-  rejected: "bg-red-100 text-red-800",
+  pending: "bg-amber-100 text-amber-800 ring-amber-200",
+  approved: "bg-emerald-100 text-emerald-800 ring-emerald-200",
+  rejected: "bg-red-100 text-red-800 ring-red-200",
 };
 
 const STATUS_LABEL: Record<string, string> = {
   pending: "Pendiente",
   approved: "Aprobado",
   rejected: "Rechazado",
+};
+
+const STATUS_ICON: Record<string, React.ReactNode> = {
+  pending: <Clock4 aria-hidden className="size-3" />,
+  approved: <CheckCircle2 aria-hidden className="size-3" />,
+  rejected: <XCircle aria-hidden className="size-3" />,
+};
+
+const ACCENT_BY_STATUS: Record<string, string> = {
+  pending: "border-l-amber-400",
+  approved: "border-l-emerald-500",
+  rejected: "border-l-red-400",
 };
 
 export function TestimonialRow({ item }: { item: TestimonialVM }) {
@@ -34,32 +46,39 @@ export function TestimonialRow({ item }: { item: TestimonialVM }) {
   const change = (status: string) => start(() => updateTestimonialStatus(item.id, status));
 
   return (
-    <article className="rounded-2xl border border-line bg-white p-5">
+    <article className={`rounded-2xl border border-line/60 border-l-4 bg-white p-5 shadow-sm transition-shadow hover:shadow-md ${ACCENT_BY_STATUS[item.status] ?? "border-l-slate-300"}`}>
       <header className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="text-lg font-semibold text-ink">{item.name}</h3>
-          <p className="text-sm text-muted">{item.treatment} · {new Date(item.createdAt).toLocaleString()}</p>
-          {item.email && <p className="text-xs text-muted">{item.email}</p>}
+        <div className="flex items-start gap-3">
+          <div className="grid size-10 shrink-0 place-items-center rounded-full bg-mist text-sm font-semibold text-petrol">
+            {item.name.slice(0, 2).toUpperCase()}
+          </div>
+          <div>
+            <h3 className="text-base font-semibold text-ink">{item.name}</h3>
+            <p className="text-sm text-muted">{item.treatment} · {new Date(item.createdAt).toLocaleString("es-PE", { timeZone: "America/Lima" })}</p>
+            {item.email && <p className="text-xs text-muted">{item.email}</p>}
+          </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="flex gap-0.5">
+          <span className="flex gap-0.5" aria-label={`${item.rating} de 5 estrellas`}>
             {[1, 2, 3, 4, 5].map((n) => (
               <Star key={n} aria-hidden className={`size-4 ${n <= item.rating ? "fill-amber-400 text-amber-400" : "text-slate-300"}`} />
             ))}
           </span>
-          <span className={`rounded-full px-2 py-1 text-xs font-semibold ${STATUS_TONE[item.status] ?? "bg-slate-100"}`}>
+          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold ring-1 ring-inset ${STATUS_TONE[item.status] ?? "bg-slate-100 ring-slate-200"}`}>
+            {STATUS_ICON[item.status]}
             {STATUS_LABEL[item.status] ?? item.status}
           </span>
         </div>
       </header>
-      <blockquote className="mt-3 rounded-xl bg-mist p-4 text-[0.95rem] text-ink">{item.quote}</blockquote>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <blockquote className="mt-4 rounded-xl bg-mist/60 p-4 text-[0.95rem] leading-relaxed text-ink">&ldquo;{item.quote}&rdquo;</blockquote>
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         {item.status !== "approved" && (
           <button
             disabled={pending}
             onClick={() => change("approved")}
-            className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:opacity-50"
           >
+            <CheckCircle2 aria-hidden className="size-4" />
             Aprobar
           </button>
         )}
@@ -67,8 +86,9 @@ export function TestimonialRow({ item }: { item: TestimonialVM }) {
           <button
             disabled={pending}
             onClick={() => change("rejected")}
-            className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm hover:bg-mist disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-sm font-medium transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
           >
+            <XCircle aria-hidden className="size-4" />
             Rechazar
           </button>
         )}
@@ -76,15 +96,16 @@ export function TestimonialRow({ item }: { item: TestimonialVM }) {
           <button
             disabled={pending}
             onClick={() => change("pending")}
-            className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm hover:bg-mist disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-sm font-medium transition-colors hover:bg-mist disabled:opacity-50"
           >
+            <Clock4 aria-hidden className="size-4" />
             Volver a pendiente
           </button>
         )}
         <button
           disabled={pending}
           onClick={() => setConfirming(true)}
-          className="ml-auto text-xs font-semibold text-red-700 underline underline-offset-4 disabled:opacity-50"
+          className="ml-auto rounded-lg px-3 py-1.5 text-xs font-semibold text-red-700 transition-colors hover:bg-red-50 disabled:opacity-50"
         >
           Borrar
         </button>

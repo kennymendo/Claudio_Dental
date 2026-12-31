@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { ReactNode } from "react";
 import { BrandIcon, type BrandName } from "@/components/ui/brand-icons";
 import { Logo } from "@/components/ui/logo";
@@ -47,7 +47,7 @@ export function Footer() {
               )}
             </div>
           </div>
-          <Column title="Clínica">
+          <Column title="Consultorio">
             <ul>
               {navigation.map(({ id, label }) => (
                 <li key={id}><Link href={`/#${id}`} className={linkStyle}>{label}</Link></li>
@@ -80,7 +80,7 @@ export function Footer() {
         </div>
         {!isLive && (
           <DemoNote light className="mt-5">
-            Sitio en preparación. Las fotografías son referenciales: no muestran al equipo, a los pacientes ni las instalaciones de la clínica.
+            Sitio en preparación. Las fotografías son referenciales: no muestran al equipo, a los pacientes ni las instalaciones del consultorio.
           </DemoNote>
         )}
       </div>

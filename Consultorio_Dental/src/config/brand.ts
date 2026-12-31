@@ -1,5 +1,5 @@
-/**
- * Símbolo de CR DENT: versión refinada del logotipo de la clínica, con sus mismos colores.
+﻿/**
+ * Símbolo de CR DENT: versión refinada del logotipo del consultorio, con sus mismos colores.
  * La forma original se conserva en public/marca/simbolo-original.svg.
  */
 export const logo = {

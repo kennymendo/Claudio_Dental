@@ -11,6 +11,18 @@
 /* Celular en horizontal: ancho suficiente para dos columnas, pero muy poca altura. */
 @custom-variant short (@media (orientation: landscape) and (max-height: 500px) and (min-width: 40rem) and (max-width: 63.99rem));
 
+/* Animaciones del panel admin */
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.9; }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-pulse-soft { animation: pulse-soft 2.5s ease-in-out infinite; }
+.animate-fade-in-up { animation: fade-in-up 0.5s ease-out both; }
+
 /* Sin "inline": cada propuesta de diseño puede sustituir sus tipografías. */
 @theme {
   --font-display: var(--font-ysabeau), "Optima", "Candara", sans-serif;
