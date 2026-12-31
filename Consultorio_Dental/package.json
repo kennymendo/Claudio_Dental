@@ -3,14 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "postinstall": "prisma generate",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db:migrate": "prisma migrate dev --name init",
+    "db:migrate": "prisma migrate dev",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
-    "db:studio": "prisma studio"
+    "db:seed:testimonials": "tsx prisma/seed-testimonials.ts",
+    "db:studio": "prisma studio",
+    "setup": "npm install && prisma migrate deploy && npm run db:seed && npm run db:seed:testimonials"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

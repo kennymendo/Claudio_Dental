@@ -1,106 +1,126 @@
-# Sitio web de CR DENT
+# Consultorio Dental — Web + Panel administrativo
 
-Next.js 16, React 19, TypeScript, Tailwind CSS 4, Motion y Lucide.
+Clínica odontológica con reservas en línea, panel de administración y testimonios con moderación.
 
-## Tres propuestas de diseño
+**Stack**: Next.js 16, React 19, TypeScript, Tailwind CSS 4, Prisma 6, SQLite, iron-session.
 
-| Dirección | Propuesta | Carpeta |
-| --- | --- | --- |
-| `/propuestas` | Página para compararlas con el cliente | `src/app/propuestas` |
-| `/` | 1. Clara | `src/propuestas/propuesta-1-clara` |
-| `/propuesta-2` | 2. Revista | `src/propuestas/propuesta-2-revista` |
-| `/propuesta-3` | 3. Directa | `src/propuestas/propuesta-3-directa` |
+## Puesta en marcha (local)
 
-Los datos y textos de `src/config` y `src/content` se escriben una sola vez y sirven para las tres. Los textos propios de cada diseño están en su carpeta.
-
-Next.js exige que las direcciones web estén en `src/app`, por eso allí solo hay archivos pequeños que llaman a cada propuesta.
-
-Cuando el cliente elija, hay que pasar esa propuesta a la dirección principal (`/`), adaptar a su estilo las páginas de tratamientos y el aviso de privacidad (hoy usan el diseño 1) y borrar las otras dos.
-
-## Puesta en marcha
-
-Requiere Node.js 20.9 o superior.
+Requisitos: Node.js 20+, npm.
 
 ```bash
+# 1) Clonar e instalar
+git clone https://github.com/kennymendo/Claudio_Dental.git
+cd Claudio_Dental/Consultorio_Dental
 npm install
-npm run dev        # http://localhost:3000
-npm run build && npm start   # versión de producción
-npm run lint
+
+# 2) Crear archivo de entorno
+# Windows (PowerShell):
+Copy-Item .env.example .env
+# Mac/Linux:
+cp .env.example .env
+
+# 3) Aplicar migraciones + sembrar admin y testimonios
+npx prisma migrate deploy
+npm run db:seed
+npm run db:seed:testimonials
+
+# 4) Arrancar
+npm run dev
 ```
 
-> Si la carpeta está en OneDrive, excluye `node_modules` y `.next` de la sincronización, o trabaja en una copia fuera de OneDrive.
+Abre http://localhost:3000.
 
-## Qué completar antes de publicar
-
-| Qué | Dónde |
-| --- | --- |
-| Correo, dirección, horarios, redes, años de experiencia | `src/config/site.ts` |
-| Días sin atención (se ocultan en el calendario) | `closedWeekdays` en `src/config/site.ts` |
-| Especialistas | `src/content/specialists.ts` |
-| Casos clínicos autorizados | `src/content/cases.ts` |
-| Testimonios reales | `src/content/testimonials.ts` |
-| Equipamiento, compromisos y fotos de instalaciones | `src/content/clinic.ts` y `src/propuestas/propuesta-1-clara/hero.tsx` |
-| Textos de tratamientos: deben revisarlos los odontólogos | `src/content/treatments.ts` |
-| Aviso de privacidad: es un borrador, requiere revisión legal | `src/app/(principal)/aviso-de-privacidad/page.tsx` |
-
-Un dato en `null` aparece como "por confirmar" y no se incluye en los datos estructurados de Google.
-
-## Recepción de citas
-
-Copia `.env.example` como `.env.local` y configura una de estas vías (o ambas):
-
-- **Webhook** (`LEADS_WEBHOOK_URL`): envía cada solicitud en JSON a Make, Zapier, n8n, un CRM o un sistema de citas.
-- **Correo** (`RESEND_API_KEY`, `LEADS_EMAIL_FROM`, `LEADS_EMAIL_TO`): mediante Resend, con un remitente verificado.
-
-Sin ninguna configurada, el formulario avisa de que la solicitud **no** se ha enviado. Cuando se envía, el mensaje aclara que la cita aún no está confirmada.
-
-El límite de envíos (5 cada 10 minutos por IP) se guarda en memoria. Si el alojamiento usa varias instancias, conviene añadir un límite en su firewall.
-
-## Publicación
-
-1. Define `NEXT_PUBLIC_SITE_URL` con el dominio real.
-2. Cambia `NEXT_PUBLIC_SITE_LIVE` a `true`: permite la indexación y retira los avisos de sitio en preparación.
-3. Genera de nuevo el sitio, porque ambas variables se aplican al compilar.
-
-## Estructura
-
-```
-src/
-  app/          Rutas, metadatos, sitemap, robots y acciones del servidor
-  propuestas/
-    propuesta-1-clara/    Diseño de la propuesta 1
-    propuesta-2-revista/  Diseño de la propuesta 2
-    propuesta-3-directa/  Diseño de la propuesta 3
-    compartido/           Formularios, WhatsApp, mapa y comparador: los usan las tres
-  components/   Botones, campos, logotipo y otras piezas básicas
-  config/       Datos de la clínica
-  content/      Tratamientos, equipo, casos y testimonios
-  lib/          Validación, envío de solicitudes, SEO y utilidades
+### Atajo
+Si prefieres un solo comando:
+```bash
+npm run setup   # npm install + migraciones + seeds
+npm run dev
 ```
 
-## Marca
+## URLs
 
-El símbolo es una versión refinada del logotipo de la clínica, con los mismos colores (`src/config/brand.ts`, `src/app/icon.svg` y `public/marca/simbolo.svg`). La forma original está en `public/marca/simbolo-original.svg`.
+| Qué | URL |
+|---|---|
+| Landing | http://localhost:3000 |
+| Formulario de reserva | http://localhost:3000/#reservar |
+| Enviar testimonio | http://localhost:3000/#testimonios (botón "Comparte tu experiencia") |
+| **Panel admin — Reservas** | http://localhost:3000/admin |
+| **Panel admin — Testimonios** | http://localhost:3000/admin/testimonios |
+| Prisma Studio (BD visual) | `npm run db:studio` → http://localhost:5555 |
 
-## Fotografías
+### Credenciales admin por defecto
+- Usuario: `admin@clinica.test`
+- Contraseña: `admin1234`
 
-Son referenciales, de Unsplash y Pexels, y están guardadas en `public/images`. No muestran a la clínica, su equipo ni sus pacientes. Conviene reemplazarlas por fotos propias; consulta la licencia de cada banco antes de un uso comercial.
+Se crean al correr `npm run db:seed`. Cámbialas en `prisma/seed.ts` antes de producción.
 
-| Archivo | Origen |
-| --- | --- |
-| hero | pexels.com/photo/4269941 |
-| implantes | pexels.com/photo/6502305 |
-| diseno-sonrisa | pexels.com/photo/3845548 |
-| blanqueamiento | pexels.com/photo/5622262 |
-| endodoncia | pexels.com/photo/4687360 |
-| odontopediatria | pexels.com/photo/10566161 |
-| limpieza | pexels.com/photo/6627536 |
-| carillas | pexels.com/photo/3762453 |
-| protesis | pexels.com/photo/6627355 |
-| equipo | pexels.com/photo/3845729 |
-| ortodoncia | images.unsplash.com/photo-1694675236489-d73651370688 |
-| estetica | images.unsplash.com/photo-1677026010083-78ec7f1b84ed |
-| propuesta-2/portada | pexels.com/photo/3762453, recortada |
-| sala-1 | images.unsplash.com/photo-1629909613654-28e377c37b09 |
-| sala-3 | images.unsplash.com/photo-1445527815219-ecbfec67492e |
-| tecnologia | images.unsplash.com/photo-1600170311833-c2cf5280ce49 |
+## Variables de entorno
+
+Rellena `.env` (copiado de `.env.example`):
+
+| Variable | Obligatoria | Qué es |
+|---|---|---|
+| `DATABASE_URL` | Sí | `file:./dev.db` para SQLite local |
+| `ADMIN_SESSION_SECRET` | Sí | 32+ caracteres aleatorios para firmar las cookies del admin |
+| `NEXT_PUBLIC_SITE_URL` | Opcional | URL pública (SEO, sitemap). Por defecto `http://localhost:3000` |
+| `RESEND_API_KEY` + `LEADS_EMAIL_FROM` + `LEADS_EMAIL_TO` | Opcional | Para enviar correo cuando llega una reserva (con [Resend](https://resend.com)) |
+| `LEADS_WEBHOOK_URL` | Opcional | Envío de reservas a Zapier/Make/n8n |
+
+Si dejas las variables de correo vacías, la reserva igual se guarda en la base de datos.
+
+## Estructura del proyecto
+
+```
+Consultorio_Dental/
+├── prisma/
+│   ├── schema.prisma          # Modelos: Booking, AdminUser, Testimonial
+│   ├── migrations/            # Historial de cambios de BD
+│   ├── seed.ts                # Crea el usuario admin
+│   └── seed-testimonials.ts   # Inserta testimonios iniciales
+├── src/
+│   ├── app/
+│   │   ├── (principal)/       # Landing pública
+│   │   ├── admin/             # Panel de gestión
+│   │   ├── api/               # (rutas API)
+│   │   └── actions.ts         # Server actions de formularios públicos
+│   ├── components/ui/         # Botones, campos, modales reutilizables
+│   ├── config/                # Datos de la clínica (nombre, dirección, teléfonos)
+│   ├── content/               # Textos: tratamientos, especialistas, casos
+│   ├── lib/                   # Utilidades (db, sesión, validación, países)
+│   └── propuestas/
+│       ├── compartido/        # Componentes usados en la landing
+│       └── propuesta-1-clara/ # Diseño "Clara" (es el que ve el visitante en /)
+└── public/                    # Imágenes y assets estáticos
+```
+
+## Funcionalidades
+
+- **Reservas**: formulario de 2 pasos con selección de tratamiento, fecha, horario, datos de contacto.
+- **Selector de país**: con bandera real y prefijo telefónico (Perú por defecto).
+- **Panel admin**: login con contraseña, listado filtrable, cambio de estados (pendiente → confirmada → completada / cancelada), notas internas, borrado con confirmación.
+- **Testimonios con moderación**: los pacientes envían desde la web; tú apruebas/rechazas desde `/admin/testimonios` antes de que aparezcan en la landing.
+- **Mapa**: iframe de Google Maps con la dirección configurada en `src/config/site.ts`.
+
+## Scripts útiles
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Servidor de desarrollo con hot-reload |
+| `npm run build` | Build de producción |
+| `npm start` | Arranca el build de producción |
+| `npm run setup` | Install + migraciones + seeds en un solo comando |
+| `npm run db:migrate` | Aplicar migraciones en desarrollo |
+| `npm run db:studio` | Visor web de la BD |
+| `npm run db:seed` | Crear usuario admin |
+| `npm run db:seed:testimonials` | Insertar testimonios iniciales |
+
+## Producción
+
+Cuando quieras publicarlo:
+
+1. Cambiar `DATABASE_URL` a una BD gestionada (Neon, Supabase, PlanetScale).
+2. Cambiar el provider en `prisma/schema.prisma` de `sqlite` a `postgresql`.
+3. Generar un `ADMIN_SESSION_SECRET` nuevo (32+ caracteres).
+4. Cambiar la contraseña de `admin@clinica.test` o crear otro usuario.
+5. Desplegar en Vercel, Netlify o similar.
