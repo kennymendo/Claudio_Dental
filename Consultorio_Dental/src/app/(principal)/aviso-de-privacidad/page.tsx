@@ -16,7 +16,25 @@ export default function PrivacyPage() {
     { title: "Con quién se comparten", body: "Con los proveedores técnicos que hacen llegar tu solicitud al consultorio. Si abres el mapa o WhatsApp, se aplicarán también las políticas de esos servicios." },
     { title: "Cuánto tiempo se conservan", body: <Pending>Plazo de conservación por definir por el consultorio</Pending> },
     { title: "Tus derechos", body: "Puedes solicitar el acceso, la corrección o la eliminación de tus datos escribiendo al correo del consultorio." },
-    { title: "Cookies", body: "Este sitio no utiliza cookies publicitarias ni de seguimiento." },
+    {
+      title: "Cookies",
+      body: (
+        <>
+          Este sitio solo utiliza <strong>cookies técnicas esenciales</strong> para su funcionamiento:
+          <ul className="mt-2 ml-5 list-disc space-y-1">
+            <li><strong>cookie_consent</strong>: guarda tu preferencia respecto a este aviso (6 meses).</li>
+            <li><strong>clinica_admin</strong>: mantiene la sesión del panel administrativo; solo se crea al iniciar sesión.</li>
+          </ul>
+          <span className="mt-3 block">
+            No utilizamos cookies de análisis, publicidad ni seguimiento de terceros. Puedes eliminarlas desde la configuración de tu navegador cuando quieras.
+          </span>
+        </>
+      ),
+    },
+    {
+      title: "Base legal (Ley N° 29733)",
+      body: "El tratamiento de tus datos se realiza conforme a la Ley de Protección de Datos Personales del Perú (Ley N° 29733) y su reglamento. Al enviar un formulario con la casilla de consentimiento marcada, nos autorizas expresamente a contactarte para los fines descritos. Puedes retirar tu consentimiento en cualquier momento.",
+    },
   ];
   return (
     <article className="shell pb-24 pt-36 lg:pt-44">

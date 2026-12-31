@@ -1,4 +1,4 @@
-import { CalendarCheck2, CheckCircle2, Clock4, XCircle, Search, Filter, CalendarDays } from "lucide-react";
+import { CalendarCheck2, CheckCircle2, Clock4, XCircle, Search, Filter, CalendarDays, Download } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
@@ -7,6 +7,7 @@ import { slotLabel, treatmentLabel } from "@/lib/booking-options";
 import { treatments } from "@/content/treatments";
 import { BookingRow } from "./booking-row";
 import { AdminHeader, StatCard } from "./admin-header";
+import { getAdminBadges } from "./badges";
 import { NewBookingButton } from "./new-booking-button";
 import { RefreshButton } from "./refresh-button";
 
@@ -47,6 +48,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
   const counts = await prisma.booking.groupBy({ by: ["status"], _count: { _all: true } });
   const countMap = new Map(counts.map((c) => [c.status, c._count._all]));
   const total = counts.reduce((sum, c) => sum + c._count._all, 0);
+  const badges = await getAdminBadges();
 
   return (
     <main className="mx-auto max-w-6xl p-4 sm:p-6">
@@ -55,6 +57,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
         subtitle={admin.email ?? ""}
         email={admin.email ?? ""}
         active="reservas"
+        badges={badges}
       />
 
       <section className="animate-fade-in-up mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -86,6 +89,14 @@ export default async function AdminPage({ searchParams }: { searchParams: Search
           </div>
         </form>
         <div className="flex items-center gap-2">
+          <a
+            href={`/admin/reservas/export${statusFilter || sp.q ? `?${new URLSearchParams({ ...(statusFilter && { status: statusFilter }), ...(sp.q && { q: sp.q }) }).toString()}` : ""}`}
+            title="Exportar las reservas filtradas a CSV (Excel)"
+            className="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink shadow-sm transition-all hover:border-petrol/30 hover:bg-mist hover:shadow-md"
+          >
+            <Download aria-hidden className="size-4" />
+            <span className="hidden sm:inline">Exportar</span>
+          </a>
           <RefreshButton />
           <NewBookingButton treatments={treatments.map((t) => ({ slug: t.slug, name: t.name }))} />
         </div>

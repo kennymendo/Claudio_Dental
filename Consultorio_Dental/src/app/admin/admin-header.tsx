@@ -8,11 +8,13 @@ export function AdminHeader({
   subtitle,
   email,
   active,
+  badges,
 }: {
   title: string;
   subtitle: string;
   email: string;
   active: "reservas" | "calendario" | "testimonios" | "mensajes";
+  badges?: { reservas?: number; testimonios?: number; mensajes?: number };
 }) {
   const initials = email.slice(0, 2).toUpperCase();
   const now = new Date();
@@ -58,6 +60,7 @@ export function AdminHeader({
           active={active === "reservas"}
           icon={<CalendarDays aria-hidden className="size-4" />}
           label="Reservas"
+          badge={badges?.reservas}
         />
         <TabLink
           href="/admin/calendario"
@@ -70,33 +73,60 @@ export function AdminHeader({
           active={active === "testimonios"}
           icon={<MessageSquareQuote aria-hidden className="size-4" />}
           label="Testimonios"
+          badge={badges?.testimonios}
         />
         <TabLink
           href="/admin/mensajes"
           active={active === "mensajes"}
           icon={<Mail aria-hidden className="size-4" />}
           label="Mensajes"
+          badge={badges?.mensajes}
         />
       </nav>
     </div>
   );
 }
 
-function TabLink({ href, active, icon, label }: { href: string; active: boolean; icon: ReactNode; label: string }) {
+function TabLink({ href, active, icon, label, badge }: { href: string; active: boolean; icon: ReactNode; label: string; badge?: number }) {
+  const hasBadge = badge !== undefined && badge > 0;
   return (
     <Link
       href={href}
       prefetch
       title={label}
-      aria-label={label}
+      aria-label={hasBadge ? `${label} (${badge} pendientes)` : label}
       className={`group relative flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all sm:px-4 ${
         active
           ? "bg-petrol text-white shadow-md"
           : "text-muted hover:bg-mist hover:text-ink"
       }`}
     >
-      {icon}
+      {/* En móvil (solo icono) el badge va sobre el icono */}
+      <span className="relative inline-flex sm:contents">
+        {icon}
+        {hasBadge && (
+          <span
+            aria-hidden
+            className={`absolute -right-2 -top-2 grid min-w-[18px] place-items-center rounded-full px-1 text-[10px] font-bold leading-[18px] shadow-sm ring-2 ring-white sm:hidden ${
+              active ? "bg-amber-400 text-amber-900" : "bg-red-500 text-white animate-pulse-soft"
+            }`}
+          >
+            {badge > 99 ? "99+" : badge}
+          </span>
+        )}
+      </span>
       <span className="hidden sm:inline">{label}</span>
+      {/* En escritorio el badge va después del texto */}
+      {hasBadge && (
+        <span
+          aria-hidden
+          className={`hidden min-w-[20px] rounded-full px-1.5 py-0.5 text-center text-[10px] font-bold leading-tight sm:inline-block ${
+            active ? "bg-white/20 text-white" : "bg-red-500 text-white animate-pulse-soft"
+          }`}
+        >
+          {badge > 99 ? "99+" : badge}
+        </span>
+      )}
     </Link>
   );
 }

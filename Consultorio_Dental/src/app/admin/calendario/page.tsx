@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
 import { slotLabel, treatmentLabel } from "@/lib/booking-options";
 import { AdminHeader } from "../admin-header";
+import { getAdminBadges } from "../badges";
 import { RefreshButton } from "../refresh-button";
 import { DaySelector } from "./day-selector";
 
@@ -88,6 +89,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Sea
 
   const totalMonth = bookings.length;
   const pendingMonth = bookings.filter((b) => b.status === "pending").length;
+  const badges = await getAdminBadges();
 
   return (
     <main className="mx-auto max-w-6xl p-4 sm:p-6">
@@ -96,6 +98,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Sea
         subtitle={admin.email ?? ""}
         email={admin.email ?? ""}
         active="calendario"
+        badges={badges}
       />
 
       <section className="animate-fade-in-up mt-5 overflow-hidden rounded-2xl border border-line/60 bg-white shadow-sm">

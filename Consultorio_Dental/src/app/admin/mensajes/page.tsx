@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
 import { AdminHeader, StatCard } from "../admin-header";
+import { getAdminBadges } from "../badges";
 import { RefreshButton } from "../refresh-button";
 import { MessageRow } from "./message-row";
 
@@ -34,6 +35,7 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
   const counts = await prisma.contactMessage.groupBy({ by: ["status"], _count: { _all: true } });
   const countMap = new Map(counts.map((c) => [c.status, c._count._all]));
   const total = counts.reduce((sum, c) => sum + c._count._all, 0);
+  const badges = await getAdminBadges();
 
   return (
     <main className="mx-auto max-w-6xl p-4 sm:p-6">
@@ -42,6 +44,7 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
         subtitle={admin.email ?? ""}
         email={admin.email ?? ""}
         active="mensajes"
+        badges={badges}
       />
 
       <section className="animate-fade-in-up mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
